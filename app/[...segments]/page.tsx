@@ -1,3 +1,4 @@
+import {sitePath} from "@/lib/site-path";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -53,7 +54,7 @@ function lookup(segments:string[]){
 }
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {segments}=await params;const title=lookup(segments);
-  return {title,alternates:{canonical:"/"+segments.join("/")+"/"},openGraph:{title}};
+  return {title,alternates:{canonical:sitePath("/"+segments.join("/")+"/")},openGraph:{title}};
 }
 export default async function Route({params}:Props){
   const {segments}=await params;

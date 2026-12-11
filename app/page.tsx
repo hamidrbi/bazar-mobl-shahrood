@@ -1,3 +1,4 @@
+import {sitePath} from "@/lib/site-path";
 import Link from "next/link";
 import {ArrowDown,ArrowUpLeft,Box,Camera,Layers,Move,SlidersHorizontal} from "lucide-react";
 import {Action,Photo,SectionHead} from "@/components/ui";
@@ -11,7 +12,7 @@ export default function Home(){
   return <div className="home">
     <Reveal/>
     <section className="home-hero" aria-labelledby="hero-title">
-      <picture><source media="(max-width: 700px)" srcSet="/images/hero-small.webp"/><img className="hero-photo" src="/images/hero.webp" alt="فضای نمونه نشیمن، مبل روشن و میز سنگی در کنار دیوار گردویی" width="1680" height="1120" fetchPriority="high"/></picture>
+      <picture><source media="(max-width: 700px)" srcSet={sitePath("/images/hero-small.webp")}/><img className="hero-photo" src={sitePath("/images/hero.webp")} alt="فضای نمونه نشیمن، مبل روشن و میز سنگی در کنار دیوار گردویی" width="1680" height="1120" fetchPriority="high"/></picture>
       <div className="hero-tone"/><div className="hero-copy wrap"><p className="hero-overline"><span/> نمایشگاه دیجیتال مبلمان و دکوراسیون</p><h1 id="hero-title">خانه‌ای که<br/>شایسته شماست.</h1><p className="hero-subtitle">تجربه‌ای متفاوت از انتخاب مبلمان، زیبایی و آرامش.</p><div className="row"><Action href="/collections/" variant="gold">کشف مجموعه‌ها</Action><Action href="/showroom/" variant="ghost">بازدید از نمایشگاه</Action></div></div>
       <div className="hero-end wrap"><a href="#intro"><ArrowDown size={16}/> آغاز بازدید</a><span>طرح پیشنهادی آزمایشی</span></div>
     </section>
